@@ -231,7 +231,7 @@ What Databricks does **not** do:
 - **Prioritize** remediation steps based on blast radius
 - **Explain** root cause in plain language a non-engineer can act on
 
-That reasoning layer is what this agent adds — and it is the gap that $50K–$200K enterprise tools like Monte Carlo and Bigeye charge to fill.
+That reasoning layer is what this agent adds — and it is the gap that enterprise observability platforms charge $50K–$200K/year to fill.
 
 ---
 
