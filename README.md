@@ -144,6 +144,38 @@ Notice what the agent did here — it identified **two root causes** in a four-i
 
 ---
 
+## The Silent Failure Test — Where Agentic Shines
+
+The most dangerous pipeline failures are not the ones that throw errors. They are the ones that succeed silently — the job completes, no alerts fire, but the data is wrong.
+
+To validate this agent against a real-world scenario, a silent corruption was introduced by deleting all rows from `gold_revenue_by_category` except one category (`Electronics`). The pipeline reported no errors. No threshold was breached. The table existed and was queryable.
+
+The agent caught it immediately:
+
+```
+5. 🔴 [GOLD] gold_revenue_by_category
+   Observation : Only shows Electronics category with $421K revenue,
+                 missing other product categories entirely
+   Likely cause: Category dimension table is incomplete or join logic
+                 is filtering out non-Electronics products
+   Action      : Verify product category mapping in bronze_products
+                 and check aggregation logic for missing categories
+```
+
+More importantly — notice what the agent did *not* say. It did not blame an upstream failure. It correctly reasoned that Bronze and Silver layers were healthy, which meant the problem was **isolated to the Gold transformation itself** — a filter bug or join issue, not a pipeline connectivity problem.
+
+That cross-layer reasoning — *"upstream is fine, therefore the fault is in the transformation"* — is what separates this agent from a rules-based monitor. A threshold alert would have fired on row count. Only a reasoning agent understands *why* the row count is wrong and *where* in the dependency chain to look.
+
+### Why Not Mosaic AI?
+
+Databricks Mosaic AI Agent Framework is excellent at executing predefined tool sequences — it can run SQL, check results, and take actions. But it requires you to encode the diagnostic logic explicitly.
+
+This agent does something different. In Turn 1, Claude looks at all 14 tables **holistically** and forms a hypothesis about where in the dependency chain a failure originated — without being told what to look for. The targeted investigation queries in Turn 2 are fired based on that hypothesis, not a hardcoded checklist.
+
+That is the difference between a **tool-calling agent** and a **reasoning agent**. The intelligence is not in the tools — it is in the judgment about which tools to use, in what order, and what the results mean.
+
+---
+
 ## Incident Reports as Data
 
 Every agent run produces two outputs:
