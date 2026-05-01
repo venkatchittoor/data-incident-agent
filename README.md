@@ -4,15 +4,15 @@
 
 ---
 
-## The Problem
+## Business Impact
 
-Data pipelines break silently.
+> Bad data costs organizations an estimated $12.9M annually on average (Gartner). This agent catches anomalies before they propagate from Bronze to Gold — protecting downstream business decisions from corrupted inputs.
 
-A streaming table stops refreshing. A Silver enrichment job quietly fails. Downstream Gold tables go stale. Nobody knows until a business user asks why their dashboard hasn't updated — and that conversation happens at 9 AM in a Slack channel, in front of everyone.
+Data pipelines break silently. A streaming table stops refreshing. A Silver enrichment job quietly fails. Downstream Gold tables go stale. Nobody knows until a business user asks why their dashboard hasn't updated — and that conversation happens at 9 AM in a Slack channel, in front of everyone.
 
-Traditional monitoring tools solve this with **rules**: *"alert if row count drops below X"* or *"alert if table hasn't refreshed in Y hours."* That works — until your data changes shape, your pipeline evolves, or the threshold you set last quarter is no longer meaningful.
+Traditional monitoring tools solve this with rules: *"alert if row count drops below X."* That works — until your data changes shape, your pipeline evolves, or the threshold you set last quarter is no longer meaningful.
 
-This project takes a different approach.
+This agent takes a different approach.
 
 ---
 
